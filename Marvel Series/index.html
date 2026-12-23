@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Marvel Series: İzleme Listemiz</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23d81f26'/><path d='M7 17l6 6L25 9' fill='none' stroke='white' stroke-width='5'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#d81f26; --deep:#8e0f16; --ink:#141216; --paper:#f6f1e6; --card:#fffdf7;
+  --yellow:#ffd02e; --blue:#1b4fa0; --muted:#625c58;
+  --head:"Anton",Impact,"Arial Narrow",sans-serif;
+  --cond:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"Barlow","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 17px/1.45 var(--body)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+header{background:var(--red);color:#fff;position:relative;overflow:hidden;border-bottom:5px solid var(--ink)}
+header::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,var(--deep) 32%,transparent 34%) 0 0/13px 13px;
+  -webkit-mask:linear-gradient(115deg,transparent 45%,#000);mask:linear-gradient(115deg,transparent 45%,#000)}
+.top{position:relative;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding-top:44px;padding-bottom:44px}
+h1{font:400 clamp(58px,9.5vw,112px)/.98 var(--head);margin:0;text-transform:uppercase}
+.sub{font-size:18px;max-width:34ch;margin:16px 0 0}
+
+.next{background:var(--card);color:var(--ink);border:4px solid var(--ink);padding:32px 22px 22px;position:relative;box-shadow:9px 9px 0 var(--ink)}
+.cap{display:inline-block;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);font:700 18px/1 var(--cond);padding:7px 11px}
+.next .cap{position:absolute;top:-20px;left:14px}
+.next .btn+.btn{margin-left:6px}
+.next h2{font:400 clamp(26px,3.4vw,36px)/1.15 var(--head);margin:0 0 6px}
+.next p{margin:0 0 16px;color:var(--muted)}
+.btn{background:var(--ink);color:#fff;border:0;font:700 19px/1 var(--cond);padding:13px 18px}
+.btn:hover{background:var(--blue)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.line:hover{background:var(--yellow)}
+
+.bar{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding-top:11px;padding-bottom:11px}
+.count{font:700 20px/1 var(--cond);font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{flex:1 1 130px;height:12px;background:#454049}
+.fill{height:100%;width:0;background:var(--yellow);transition:width .35s}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.filters button{background:transparent;border:2px solid #6d6673;color:#fff;font:600 17px/1 var(--cond);padding:8px 11px}
+.filters button:hover{border-color:#fff}
+.filters button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--ink)}
+
+.import{background:var(--yellow);border-bottom:4px solid var(--ink)}
+.import .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-top:14px;padding-bottom:14px}
+.import p{margin:0;flex:1 1 260px}
+
+section{margin:52px 0}
+.era{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.era h2{margin:0;font-size:24px;padding:9px 14px}
+.era span{font:600 18px/1 var(--cond);color:var(--muted);font-variant-numeric:tabular-nums}
+ul{list-style:none;margin:0;padding:0;border:3px solid var(--ink);background:var(--card)}
+li+li{border-top:2px solid var(--ink)}
+label{display:grid;grid-template-columns:34px 1fr auto;gap:18px;align-items:center;padding:14px 18px;cursor:pointer;position:relative}
+label:hover{background:#fff3c4}
+input{appearance:none;-webkit-appearance:none;width:32px;height:32px;margin:0;border:3px solid var(--ink);background:#fff;display:grid;place-items:center;cursor:pointer}
+input:checked{background:var(--red)}
+input:checked::after{content:"";width:8px;height:15px;border:solid #fff;border-width:0 4px 4px 0;transform:translateY(-2px) rotate(45deg)}
+.t{display:block;font:700 23px/1.15 var(--cond)}
+.m{display:block;color:var(--muted);font-size:15.5px;margin-top:2px}
+.opt{font:600 16px/1 var(--cond);color:var(--blue);white-space:nowrap}
+.stamp{display:none;font:400 18px/1 var(--head);color:var(--red);border:3px solid var(--red);padding:5px 9px 6px;transform:rotate(-7deg)}
+li.done .stamp{display:block}
+li.done .opt{display:none}
+li.done .t{color:var(--muted)}
+.empty{font-size:19px;padding:50px 0}
+footer{border-top:4px solid var(--ink);padding:26px 0 50px;color:var(--muted);font-size:16px}
+footer .acts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+footer p{max-width:70ch;margin:0 0 8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+@media(max-width:760px){
+  .top{grid-template-columns:1fr;gap:46px;padding-top:30px;padding-bottom:36px}
+  .next{box-shadow:6px 6px 0 var(--ink)}
+  label{gap:13px;padding:13px 12px}
+  .t{font-size:21px}
+  .filters{gap:4px}
+  .filters button{padding:10px 7px;font-size:15.5px}
+  section{margin:38px 0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div><h1 lang="en">Marvel Series</h1>
+  <p class="sub">Bütün evren, olayların yaşandığı sırayla. İzledikçe işaretleyin.</p></div>
+  <div class="next" aria-live="polite">
+    <div class="cap">Sıradaki</div>
+    <h2 id="nTitle" lang="en"></h2><p id="nMeta"></p>
+    <button class="btn" id="nDone">İzledik</button>
+    <button class="btn line" id="nGo">Listede göster</button>
+  </div>
+</div></header>
+
+<div class="import" id="imp" hidden><div class="wrap">
+  <p id="impText"></p>
+  <button class="btn" id="impYes">Listeme ekle</button>
+  <button class="btn line" id="impNo">Vazgeç</button>
+</div></div>
+
+<div class="bar"><div class="wrap">
+  <div class="count" id="count"></div>
+  <div class="track" role="progressbar" aria-label="İzleme ilerlemesi" aria-valuemin="0" aria-valuemax="100" id="track"><div class="fill" id="fill"></div></div>
+  <div class="filters" id="filters">
+    <button data-f="all">Tümü</button><button data-f="film">Filmler</button><button data-f="dizi">Diziler</button><button data-f="main">Ana hikâye</button><button data-f="left">Kalanlar</button>
+  </div>
+</div></div>
+
+<main class="wrap" id="list"></main>
+
+<footer><div class="wrap">
+  <div class="acts">
+    <button class="btn" id="share">İlerlemeyi link olarak kopyala</button>
+    <button class="btn line" id="reset">Listeyi sıfırla</button>
+  </div>
+  <p id="msg" role="status"></p>
+  <p>İşaretler bu tarayıcıda saklanır. Başka bir cihaza taşımak için ilerleme linkini orada açın.</p>
+  <p>Sıra, Disney+ zaman çizelgesine dayanır (Ekim 2026). Kişisel hayran listesidir, Marvel veya Disney ile bağlantısı yoktur.</p>
+</div></footer>
+
+<script>
+// [kimlik, ad, tür, yıl, süre/bölüm, seçmeli mi (1 = ana hikâye için şart değil)]
+// Kimlikler kayıtlı ilerlemede kullanılır: yeni yapım eklerken mevcut olanları değiştirmeyin.
+const F="film", D="dizi", K="kısa", O="özel";
+const DATA=[
+["Başlangıçlar",[
+ ["eow","Eyes of Wakanda",D,2025,"4 bölüm",1],
+ ["ca1","Captain America: The First Avenger",F,2011,"2 sa 4 dk",0],
+ ["osac","One-Shot: Agent Carter",K,2013,"15 dk",1],
+ ["cm","Captain Marvel",F,2019,"2 sa 3 dk",0],
+ ["im1","Iron Man",F,2008,"2 sa 6 dk",0],
+ ["im2","Iron Man 2",F,2010,"2 sa 4 dk",0],
+ ["hulk","The Incredible Hulk",F,2008,"1 sa 52 dk",0],
+ ["osth","One-Shot: A Funny Thing Happened on the Way to Thor's Hammer",K,2011,"4 dk",1],
+ ["thor1","Thor",F,2011,"1 sa 55 dk",0],
+ ["osco","One-Shot: The Consultant",K,2011,"4 dk",1],
+ ["av1","The Avengers",F,2012,"2 sa 23 dk",0]]],
+["Yenilmezler'den sonra",[
+ ["os47","One-Shot: Item 47",K,2012,"12 dk",1],
+ ["thor2","Thor: The Dark World",F,2013,"1 sa 52 dk",0],
+ ["im3","Iron Man 3",F,2013,"2 sa 10 dk",0],
+ ["oshk","One-Shot: All Hail the King",K,2014,"14 dk",1],
+ ["ca2","Captain America: The Winter Soldier",F,2014,"2 sa 16 dk",0],
+ ["gg1","Guardians of the Galaxy",F,2014,"2 sa 1 dk",0],
+ ["gg2","Guardians of the Galaxy Vol. 2",F,2017,"2 sa 16 dk",0],
+ ["groot1","I Am Groot: 1. sezon",D,2022,"5 bölüm",1],
+ ["groot2","I Am Groot: 2. sezon",D,2023,"5 bölüm",1],
+ ["dd1","Daredevil: 1. sezon",D,2015,"13 bölüm",1],
+ ["jj1","Jessica Jones: 1. sezon",D,2015,"13 bölüm",1],
+ ["av2","Avengers: Age of Ultron",F,2015,"2 sa 21 dk",0],
+ ["ant1","Ant-Man",F,2015,"1 sa 57 dk",0],
+ ["dd2","Daredevil: 2. sezon",D,2016,"13 bölüm",1],
+ ["lc1","Luke Cage: 1. sezon",D,2016,"13 bölüm",1],
+ ["if1","Iron Fist: 1. sezon",D,2017,"13 bölüm",1],
+ ["def","The Defenders",D,2017,"8 bölüm",1]]],
+["İç savaş ve Thanos",[
+ ["ca3","Captain America: Civil War",F,2016,"2 sa 27 dk",0],
+ ["bw","Black Widow",F,2021,"2 sa 14 dk",0],
+ ["bp1","Black Panther",F,2018,"2 sa 14 dk",0],
+ ["pun1","The Punisher: 1. sezon",D,2017,"13 bölüm",1],
+ ["sm1","Spider-Man: Homecoming",F,2017,"2 sa 13 dk",0],
+ ["ds1","Doctor Strange",F,2016,"1 sa 55 dk",0],
+ ["jj2","Jessica Jones: 2. sezon",D,2018,"13 bölüm",1],
+ ["lc2","Luke Cage: 2. sezon",D,2018,"13 bölüm",1],
+ ["if2","Iron Fist: 2. sezon",D,2018,"10 bölüm",1],
+ ["dd3","Daredevil: 3. sezon",D,2018,"13 bölüm",1],
+ ["thor3","Thor: Ragnarok",F,2017,"2 sa 10 dk",0],
+ ["pun2","The Punisher: 2. sezon",D,2019,"13 bölüm",1],
+ ["jj3","Jessica Jones: 3. sezon",D,2019,"13 bölüm",1],
+ ["ant2","Ant-Man and the Wasp",F,2018,"1 sa 58 dk",0],
+ ["av3","Avengers: Infinity War",F,2018,"2 sa 29 dk",0],
+ ["av4","Avengers: Endgame",F,2019,"3 sa 1 dk",0]]],
+["Endgame'in ardından",[
+ ["loki1","Loki: 1. sezon",D,2021,"6 bölüm",0],
+ ["wi1","What If...?: 1. sezon",D,2021,"9 bölüm",1],
+ ["mz","Marvel Zombies",D,2025,"4 bölüm",1],
+ ["wv","WandaVision",D,2021,"9 bölüm",0],
+ ["sc","Shang-Chi and the Legend of the Ten Rings",F,2021,"2 sa 12 dk",0],
+ ["fws","The Falcon and the Winter Soldier",D,2021,"6 bölüm",0],
+ ["sm2","Spider-Man: Far From Home",F,2019,"2 sa 9 dk",0],
+ ["et","Eternals",F,2021,"2 sa 36 dk",0],
+ ["sm3","Spider-Man: No Way Home",F,2021,"2 sa 28 dk",0],
+ ["ds2","Doctor Strange in the Multiverse of Madness",F,2022,"2 sa 6 dk",0],
+ ["hawk","Hawkeye",D,2021,"6 bölüm",0],
+ ["mk","Moon Knight",D,2022,"6 bölüm",0],
+ ["bp2","Black Panther: Wakanda Forever",F,2022,"2 sa 41 dk",0],
+ ["echo","Echo",D,2024,"5 bölüm",0],
+ ["sh","She-Hulk: Attorney at Law",D,2022,"9 bölüm",0],
+ ["msm","Ms. Marvel",D,2022,"6 bölüm",0],
+ ["thor4","Thor: Love and Thunder",F,2022,"1 sa 59 dk",0],
+ ["ih","Ironheart",D,2025,"6 bölüm",0],
+ ["wbn","Werewolf by Night",O,2022,"53 dk",1],
+ ["ggh","The Guardians of the Galaxy Holiday Special",O,2022,"44 dk",1]]],
+["Çoklu evren",[
+ ["ant3","Ant-Man and the Wasp: Quantumania",F,2023,"2 sa 4 dk",0],
+ ["gg3","Guardians of the Galaxy Vol. 3",F,2023,"2 sa 30 dk",0],
+ ["si","Secret Invasion",D,2023,"6 bölüm",0],
+ ["tm","The Marvels",F,2023,"1 sa 45 dk",0],
+ ["loki2","Loki: 2. sezon",D,2023,"6 bölüm",0],
+ ["wi2","What If...?: 2. sezon",D,2023,"9 bölüm",1],
+ ["dw","Deadpool & Wolverine",F,2024,"2 sa 8 dk",0],
+ ["aaa","Agatha All Along",D,2024,"9 bölüm",0],
+ ["wi3","What If...?: 3. sezon",D,2024,"8 bölüm",1],
+ ["ba1","Daredevil: Born Again: 1. sezon",D,2025,"9 bölüm",0],
+ ["ca4","Captain America: Brave New World",F,2025,"1 sa 58 dk",0],
+ ["tb","Thunderbolts*",F,2025,"2 sa 7 dk",0],
+ ["ff","The Fantastic Four: First Steps",F,2025,"1 sa 54 dk",0]]],
+["Doomsday'e doğru",[
+ ["wm","Wonder Man",D,2026,"8 bölüm",0],
+ ["ba2","Daredevil: Born Again: 2. sezon",D,2026,"8 bölüm",0],
+ ["polk","The Punisher: One Last Kill",O,2026,"51 dk",1],
+ ["sm4","Spider-Man: Brand New Day",F,2026,"2 sa 25 dk",0],
+ ["vq","VisionQuest",D,2026,"8 bölüm",0],
+ ["av5","Avengers: Doomsday",F,2026,"2 sa 31 dk",0]]],
+["Kendi evreninde geçenler",[
+ ["x1","X-Men '97: 1. sezon",D,2024,"10 bölüm",1],
+ ["x2","X-Men '97: 2. sezon",D,2026,"9 bölüm",1],
+ ["yf1","Your Friendly Neighborhood Spider-Man: 1. sezon",D,2025,"10 bölüm",1]]]
+];
+const NAMES={film:"Film",dizi:"Dizi","kısa":"Kısa film","özel":"Özel bölüm"};
+const ALL=DATA.flatMap(e=>e[1]), IDS=new Set(ALL.map(x=>x[0])), KEY="marvel-series-v1";
+const $=id=>document.getElementById(id);
+let seen=new Set(), filter="all", canSave=true;
+function load(){try{seen=new Set(JSON.parse(localStorage.getItem(KEY)||"[]").filter(i=>IDS.has(i)))}catch(e){seen=new Set()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify([...seen]))}catch(e){canSave=false;$("msg").textContent="Tarayıcı kayda izin vermiyor, işaretler sayfa kapanınca silinir."}}
+const meta=x=>`${NAMES[x[2]]}, ${x[3]}, ${x[4]}`;
+const match=x=>filter==="film"?x[2]===F:filter==="dizi"?x[2]===D:filter==="main"?!x[5]:filter==="left"?!seen.has(x[0]):true;
+// Ad İngilizce, "1. sezon" eki Türkçe: ekran okuyucu ve büyük harf için ayrılır.
+function title(el,name){
+  const m=name.match(/^(.*): (\d\. sezon)$/); el.textContent="";
+  const a=document.createElement("span");a.lang="en";a.textContent=m?m[1]:name;el.append(a);
+  if(m){const b=document.createElement("span");b.lang="tr";b.textContent=", "+m[2];el.append(b)}
+}
+function build(){
+  DATA.forEach(([name,items])=>{
+    const s=document.createElement("section");
+    s.innerHTML='<div class="era"><h2 class="cap"></h2><span></span></div><ul></ul>';
+    s.querySelector("h2").textContent=name;
+    items.forEach(x=>{
+      const li=document.createElement("li");li.id="i-"+x[0];
+      li.innerHTML='<label><input type="checkbox"><span><span class="t"></span><span class="m"></span></span><span><span class="opt"></span><span class="stamp" aria-hidden="true">İZLENDİ</span></span></label>';
+      title(li.querySelector(".t"),x[1]);
+      li.querySelector(".m").textContent=meta(x);
+      li.querySelector(".opt").textContent=x[5]?"Seçmeli":"";
+      li.querySelector("input").addEventListener("change",e=>{e.target.checked?seen.add(x[0]):seen.delete(x[0]);save();render()});
+      s.querySelector("ul").append(li);
+    });
+    $("list").append(s);
+  });
+  const p=document.createElement("p");p.className="empty";p.id="empty";p.textContent="Burada kalan yok. Hepsini izlediniz!";$("list").append(p);
+}
+let next;
+function render(){
+  let any=false;
+  document.querySelectorAll("#list section").forEach((s,n)=>{
+    const items=DATA[n][1];let vis=0;
+    items.forEach(x=>{const li=$("i-"+x[0]),d=seen.has(x[0]);li.classList.toggle("done",d);li.querySelector("input").checked=d;li.hidden=!match(x);if(!li.hidden)vis++});
+    s.querySelector(".era span").textContent=`${items.filter(x=>seen.has(x[0])).length} / ${items.length}`;
+    s.hidden=!vis;any=any||vis>0;
+  });
+  $("empty").hidden=any;
+  const pct=Math.round(seen.size/ALL.length*100);
+  $("count").textContent=`${seen.size} / ${ALL.length} izlendi`;
+  $("fill").style.width=pct+"%";$("track").setAttribute("aria-valuenow",pct);
+  const pool=filter==="left"?ALL:ALL.filter(match);
+  next=pool.find(x=>!seen.has(x[0]));
+  if(next){title($("nTitle"),next[1]);$("nMeta").textContent=meta(next)}
+  else{$("nTitle").textContent="";$("nMeta").textContent="Bu listede izlenecek bir şey kalmadı."}
+  $("nDone").hidden=$("nGo").hidden=!next;
+  document.querySelectorAll("#filters button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===filter));
+}
+$("filters").addEventListener("click",e=>{if(e.target.dataset.f){filter=e.target.dataset.f;render()}});
+$("nDone").onclick=()=>{if(next){seen.add(next[0]);save();render()}};
+$("nGo").onclick=()=>{if(next){const li=$("i-"+next[0]);li.scrollIntoView({block:"center"});li.querySelector("input").focus({preventScroll:true})}};
+$("reset").onclick=()=>{if(confirm("Bütün işaretler silinsin mi? Bu geri alınamaz.")){seen.clear();save();render()}};
+$("share").onclick=async()=>{
+  const url=location.href.split("#")[0]+"#i="+[...seen].join(",");
+  try{await navigator.clipboard.writeText(url);$("msg").textContent="Link kopyalandı."}catch(e){prompt("Linki kopyalayın:",url)}
+};
+let incoming=[];
+function checkLink(){
+  if(!location.hash.startsWith("#i="))return;
+  incoming=location.hash.slice(3).split(",").filter(i=>IDS.has(i)&&!seen.has(i));
+  history.replaceState(null,"",location.pathname+location.search);
+  if(incoming.length){$("impText").textContent=`Bu linkte sizde işaretli olmayan ${incoming.length} yapım var. Listenize eklensin mi?`;$("imp").hidden=false}
+}
+$("impYes").onclick=()=>{incoming.forEach(i=>seen.add(i));save();render();$("imp").hidden=true};
+$("impNo").onclick=()=>{$("imp").hidden=true};
+addEventListener("storage",e=>{if(e.key===KEY){load();render()}});
+addEventListener("hashchange",checkLink);
+if(location.protocol==="file:")$("share").hidden=true;
+load();build();render();checkLink();
+</script>
+</body>
+</html>
